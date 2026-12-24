@@ -38,85 +38,114 @@
   <link rel="dns-prefetch" href="https://license.vturb.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg: #07090f; --bg2: #0b0f1a; --card: #101625; --card2: #141c30;
+      --line: rgba(212,175,55,.22); --line-soft: rgba(255,255,255,.08);
+      --gold: #d4af37; --gold2: #f0d47a; --blue: #2f7bff; --blue2: #63a4ff;
+      --ink: #f4f1e6; --muted: #b9bdc9; --faint: #8a90a3; --cta2: #0f4fd6;
+    }
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background: #000;
-      color: #fff;
-      font-family: 'Roboto', Arial, sans-serif;
+      background:
+        radial-gradient(900px 520px at 50% -120px, rgba(47,123,255,.20), transparent 60%),
+        radial-gradient(700px 420px at 85% 6%, rgba(212,175,55,.13), transparent 60%),
+        linear-gradient(180deg, var(--bg2), var(--bg) 420px);
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 17px;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ===== BARRA VERMELHA DO TOPO ===== */
+    /* ===== BARRA DO TOPO ===== */
     .top-bar {
-      background: #c11414;
-      color: #fff;
+      background: linear-gradient(90deg, #0d1530, #13224d, #0d1530);
+      border-bottom: 1px solid var(--line);
+      color: var(--gold2);
       text-align: center;
       font-weight: 700;
+      font-size: 14px;
+      line-height: 1.45;
+      padding: 11px 16px;
+    }
+
+    /* ===== MARCA ===== */
+    .brand {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 800;
       font-size: 15px;
-      padding: 14px 16px;
-      line-height: 1.4;
+      letter-spacing: .34em;
+      text-indent: .34em;
+      text-align: center;
+      color: var(--gold);
+      margin-top: 32px;
+    }
+    .brand::after {
+      content: "";
+      display: block;
+      width: 120px;
+      height: 1px;
+      margin: 12px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
     }
 
     /* ===== HEADLINE ===== */
     .headline {
-      font-family: 'Archivo', Arial, sans-serif;
-      font-weight: 800;
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
       text-align: center;
-      font-size: 29px;
-      line-height: 1.35;
-      max-width: 480px;
-      margin: 32px auto 16px;
-      padding: 0 16px;
+      text-wrap: balance;
+      font-size: 42px;
+      line-height: 1.18;
+      max-width: 800px;
+      margin: 22px auto 14px;
+      padding: 0 18px;
     }
-    .headline .highlight { color: #ff8a00; }
+    .headline .highlight { color: var(--blue2); }
 
     .subheadline {
       text-align: center;
-      font-size: 17px;
-      line-height: 1.5;
-      color: #d6d6d6;
-      max-width: 460px;
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 600px;
       margin: 0 auto 28px;
-      padding: 0 16px;
+      padding: 0 18px;
     }
 
     /* ===== VSL ===== */
     .vsl-wrapper {
       width: 100%;
-      max-width: 400px;
-      margin: 0 auto 32px;
-      padding: 0 16px;
+      max-width: 436px;
+      margin: 0 auto 34px;
+      padding: 0 18px;
     }
     .vsl-box {
       width: 100%;
-      background: #1a1a1a;
+      background: #000;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px var(--line), 0 0 0 7px rgba(212,175,55,.05), 0 30px 70px rgba(0,0,0,.6), 0 0 60px rgba(47,123,255,.18);
     }
 
     /* ===== BOTÃO DE COMPRA ===== */
-    .cta-wrapper {
-      max-width: 400px;
-      margin: 0 auto;
-      padding: 0 16px;
-      text-align: center;
-    }
     .cta-button {
       display: block;
       width: 100%;
-      background: #1fa83a;
+      background: linear-gradient(180deg, var(--blue), var(--cta2));
       color: #fff;
       text-decoration: none;
-      font-family: 'Archivo', Arial, sans-serif;
       font-weight: 800;
-      font-size: 20px;
-      padding: 18px 16px;
-      border-radius: 10px;
-      box-shadow: 0 6px 0 #127a28;
-      transition: transform .1s;
+      font-size: 18px;
+      line-height: 1.2;
+      padding: 20px 16px;
+      border-radius: 14px;
+      box-shadow: 0 14px 34px rgba(31,107,255,.38), inset 0 1px 0 rgba(255,255,255,.35);
     }
-    .cta-button:active { transform: translateY(3px); box-shadow: 0 3px 0 #127a28; }
+    .cta-button:active { transform: translateY(1px); }
 
     /* ===== SELOS ===== */
     .badges {
@@ -124,42 +153,49 @@
       justify-content: center;
       gap: 12px;
       max-width: 440px;
-      margin: 22px auto 0;
-      padding: 0 16px;
+      margin: 0 auto;
+      padding: 0 18px;
     }
-    .seal { flex: 1; max-width: 96px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
+    .seal { flex: 1; max-width: 96px; filter: drop-shadow(0 6px 12px rgba(0,0,0,.55)); }
     .seal svg { width: 100%; height: auto; display: block; }
     .payments {
       text-align: center;
-      font-size: 12px;
-      color: #8a8a8a;
-      margin: 14px auto 0;
-      padding: 0 16px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 18px auto 0;
+      padding: 0 18px;
     }
 
     /* ===== RODAPÉ ===== */
     footer {
-      max-width: 560px;
-      margin: 48px auto 0;
-      padding: 28px 16px 36px;
-      border-top: 1px solid #222;
-      color: #8a8a8a;
-      font-size: 12px;
+      max-width: 720px;
+      margin: 52px auto 0;
+      padding: 30px 18px 40px;
+      border-top: 1px solid var(--line-soft);
+      color: var(--faint);
+      font-size: 13px;
       line-height: 1.6;
     }
     footer h3 {
-      color: #bdbdbd;
+      color: var(--gold);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: .5px;
-      margin-bottom: 6px;
+      letter-spacing: .14em;
+      margin-bottom: 8px;
     }
-    footer .block { margin-bottom: 20px; }
-    footer a { color: #a8a8a8; }
-    footer .legal { text-align: center; margin-top: 8px; }
-    footer .legal a { text-decoration: none; }
-    footer .legal a:hover { text-decoration: underline; }
+    footer .block {
+      background: var(--card);
+      border: 1px solid var(--line-soft);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    footer a { color: var(--blue2); }
+    footer .legal { text-align: center; margin-top: 24px; line-height: 2.1; }
+    footer .legal a { color: var(--muted); font-weight: 700; text-decoration: none; }
+    footer .legal a:hover { color: var(--gold2); }
 
     /* ===== AVISO DE SAÍDA ===== */
     .exit-overlay {
@@ -167,7 +203,9 @@
       position: fixed;
       inset: 0;
       z-index: 2147483647;
-      background: rgba(0,0,0,.85);
+      background: rgba(3,5,10,.82);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
       align-items: center;
       justify-content: center;
       padding: 20px;
@@ -175,32 +213,35 @@
     .exit-overlay.is-open { display: flex; }
     .exit-box {
       width: 100%;
-      max-width: 380px;
-      background: #111;
-      border: 1px solid #2c2c2c;
-      border-radius: 14px;
-      padding: 28px 20px 20px;
+      max-width: 420px;
+      background: linear-gradient(180deg, var(--card2), var(--card));
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 34px 80px rgba(0,0,0,.65);
+      padding: 30px 24px 22px;
       text-align: center;
     }
-    .exit-box h2 { font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 25px; margin-bottom: 10px; }
-    .exit-box p { font-size: 16px; line-height: 1.5; color: #d6d6d6; margin-bottom: 20px; }
+    .exit-box h2 { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 25px; line-height: 1.25; margin-bottom: 10px; }
+    .exit-box p { font-size: 16px; color: var(--muted); margin-bottom: 20px; }
     .exit-close {
-      background: none;
-      border: 0;
-      color: #a8a8a8;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 12px;
+      background: transparent;
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      color: var(--ink);
       font: inherit;
-      font-size: 14px;
-      text-decoration: underline;
+      font-size: 16px;
+      font-weight: 700;
       cursor: pointer;
-      margin-top: 18px;
-      padding: 10px;
     }
 
     @media (max-width: 480px) {
-      .top-bar { font-size: 13px; padding: 12px 12px; }
-      .headline { font-size: 24px; margin: 24px auto 14px; }
-      .subheadline { font-size: 15.5px; }
-      .vsl-wrapper { padding: 0; }
+      .top-bar { font-size: 13px; }
+      .brand { margin-top: 24px; }
+      .headline { font-size: 27px; margin-top: 18px; }
+      .subheadline { font-size: 16px; margin-bottom: 24px; }
     }
   </style>
 </head>
@@ -211,7 +252,8 @@
     ATTENTION: This private presentation may be removed at any time due to high demand.
   </div>
 
-  <!-- HEADLINE E SUBHEADLINE -->
+  <!-- MARCA, HEADLINE E SUBHEADLINE -->
+  <div class="brand">GELAFIL</div>
   <h1 class="headline">
     The <span class="highlight">"Gelafil Protocol"</span> Morning Ritual Supporting Peak Male Firmness, Stamina &amp; Blood Flow
   </h1>
@@ -242,8 +284,8 @@
         <polygon points="99.0,50.0 94.6,55.9 97.3,62.7 91.6,67.2 92.4,74.5 85.7,77.4 84.6,84.6 77.4,85.7 74.5,92.4 67.2,91.6 62.7,97.3 55.9,94.6 50.0,99.0 44.1,94.6 37.3,97.3 32.8,91.6 25.5,92.4 22.6,85.7 15.4,84.6 14.3,77.4 7.6,74.5 8.4,67.2 2.7,62.7 5.4,55.9 1.0,50.0 5.4,44.1 2.7,37.3 8.4,32.8 7.6,25.5 14.3,22.6 15.4,15.4 22.6,14.3 25.5,7.6 32.8,8.4 37.3,2.7 44.1,5.4 50.0,1.0 55.9,5.4 62.7,2.7 67.2,8.4 74.5,7.6 77.4,14.3 84.6,15.4 85.7,22.6 92.4,25.5 91.6,32.8 97.3,37.3 94.6,44.1" fill="url(#g1)"/>
         <circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>
         <circle cx="50" cy="50" r="23" fill="#8a5e12" fill-opacity=".35"/>
-        <text font-family="Archivo,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g1t" startOffset="50%" text-anchor="middle">SECURE CHECKOUT</textPath></text>
-        <text font-family="Archivo,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g1b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">256-BIT SSL</textPath></text>
+        <text font-family="Manrope,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g1t" startOffset="50%" text-anchor="middle">SECURE CHECKOUT</textPath></text>
+        <text font-family="Manrope,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g1b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">256-BIT SSL</textPath></text>
         <text x="27" y="53" font-size="7" fill="#fff" text-anchor="middle">★</text><text x="73" y="53" font-size="7" fill="#fff" text-anchor="middle">★</text>
         <path d="M42 50v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#fff" stroke-width="3.2"/><rect x="38" y="49" width="24" height="18" rx="3" fill="#fff"/><circle cx="50" cy="57" r="2.6" fill="#8a5e12"/><rect x="49" y="58" width="2" height="5" fill="#8a5e12"/>
       </svg>
@@ -258,24 +300,24 @@
         <polygon points="99.0,50.0 94.6,55.9 97.3,62.7 91.6,67.2 92.4,74.5 85.7,77.4 84.6,84.6 77.4,85.7 74.5,92.4 67.2,91.6 62.7,97.3 55.9,94.6 50.0,99.0 44.1,94.6 37.3,97.3 32.8,91.6 25.5,92.4 22.6,85.7 15.4,84.6 14.3,77.4 7.6,74.5 8.4,67.2 2.7,62.7 5.4,55.9 1.0,50.0 5.4,44.1 2.7,37.3 8.4,32.8 7.6,25.5 14.3,22.6 15.4,15.4 22.6,14.3 25.5,7.6 32.8,8.4 37.3,2.7 44.1,5.4 50.0,1.0 55.9,5.4 62.7,2.7 67.2,8.4 74.5,7.6 77.4,14.3 84.6,15.4 85.7,22.6 92.4,25.5 91.6,32.8 97.3,37.3 94.6,44.1" fill="url(#g2)"/>
         <circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>
         <circle cx="50" cy="50" r="23" fill="#9c6a07" fill-opacity=".35"/>
-        <text font-family="Archivo,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g2t" startOffset="50%" text-anchor="middle">SATISFACTION</textPath></text>
-        <text font-family="Archivo,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g2b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">GUARANTEED</textPath></text>
+        <text font-family="Manrope,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g2t" startOffset="50%" text-anchor="middle">SATISFACTION</textPath></text>
+        <text font-family="Manrope,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g2b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">GUARANTEED</textPath></text>
         <text x="27" y="53" font-size="7" fill="#fff" text-anchor="middle">★</text><text x="73" y="53" font-size="7" fill="#fff" text-anchor="middle">★</text>
-        <text x="50" y="62" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="24" fill="#fff">100%</text>
+        <text x="50" y="62" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-size="24" fill="#fff">100%</text>
       </svg>
     </div>
     <div class="seal">
       <svg viewBox="0 0 100 100" aria-label="Privacy Protected">
         <defs>
-          <radialGradient id="g3" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9fd0ff"/><stop offset=".55" stop-color="#2f7fd6"/><stop offset="1" stop-color="#174a8a"/></radialGradient>
+          <radialGradient id="g3" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9fc4ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#0b3596"/></radialGradient>
           <path id="g3t" d="M16 50a34 34 0 0 1 68 0"/>
           <path id="g3b" d="M16 50a34 34 0 0 0 68 0"/>
         </defs>
         <polygon points="99.0,50.0 94.6,55.9 97.3,62.7 91.6,67.2 92.4,74.5 85.7,77.4 84.6,84.6 77.4,85.7 74.5,92.4 67.2,91.6 62.7,97.3 55.9,94.6 50.0,99.0 44.1,94.6 37.3,97.3 32.8,91.6 25.5,92.4 22.6,85.7 15.4,84.6 14.3,77.4 7.6,74.5 8.4,67.2 2.7,62.7 5.4,55.9 1.0,50.0 5.4,44.1 2.7,37.3 8.4,32.8 7.6,25.5 14.3,22.6 15.4,15.4 22.6,14.3 25.5,7.6 32.8,8.4 37.3,2.7 44.1,5.4 50.0,1.0 55.9,5.4 62.7,2.7 67.2,8.4 74.5,7.6 77.4,14.3 84.6,15.4 85.7,22.6 92.4,25.5 91.6,32.8 97.3,37.3 94.6,44.1" fill="url(#g3)"/>
         <circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>
-        <circle cx="50" cy="50" r="23" fill="#174a8a" fill-opacity=".35"/>
-        <text font-family="Archivo,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g3t" startOffset="50%" text-anchor="middle">PRIVACY</textPath></text>
-        <text font-family="Archivo,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g3b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">PROTECTED</textPath></text>
+        <circle cx="50" cy="50" r="23" fill="#0b3596" fill-opacity=".35"/>
+        <text font-family="Manrope,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g3t" startOffset="50%" text-anchor="middle">PRIVACY</textPath></text>
+        <text font-family="Manrope,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g3b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">PROTECTED</textPath></text>
         <text x="27" y="53" font-size="7" fill="#fff" text-anchor="middle">★</text><text x="73" y="53" font-size="7" fill="#fff" text-anchor="middle">★</text>
         <path d="M50 36l13 5v9c0 8-5.5 14-13 17-7.5-3-13-9-13-17v-9z" fill="#fff"/><path d="M44 52l4 4 8-8" fill="none" stroke="#2f7fd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
@@ -283,17 +325,17 @@
     <div class="seal">
       <svg viewBox="0 0 100 100" aria-label="Money-Back Guarantee">
         <defs>
-          <radialGradient id="g4" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffb27a"/><stop offset=".55" stop-color="#e0571b"/><stop offset="1" stop-color="#8f2e05"/></radialGradient>
+          <radialGradient id="g4" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#9fc4ff"/><stop offset=".55" stop-color="#2f7bff"/><stop offset="1" stop-color="#0b3596"/></radialGradient>
           <path id="g4t" d="M16 50a34 34 0 0 1 68 0"/>
           <path id="g4b" d="M16 50a34 34 0 0 0 68 0"/>
         </defs>
         <polygon points="99.0,50.0 94.6,55.9 97.3,62.7 91.6,67.2 92.4,74.5 85.7,77.4 84.6,84.6 77.4,85.7 74.5,92.4 67.2,91.6 62.7,97.3 55.9,94.6 50.0,99.0 44.1,94.6 37.3,97.3 32.8,91.6 25.5,92.4 22.6,85.7 15.4,84.6 14.3,77.4 7.6,74.5 8.4,67.2 2.7,62.7 5.4,55.9 1.0,50.0 5.4,44.1 2.7,37.3 8.4,32.8 7.6,25.5 14.3,22.6 15.4,15.4 22.6,14.3 25.5,7.6 32.8,8.4 37.3,2.7 44.1,5.4 50.0,1.0 55.9,5.4 62.7,2.7 67.2,8.4 74.5,7.6 77.4,14.3 84.6,15.4 85.7,22.6 92.4,25.5 91.6,32.8 97.3,37.3 94.6,44.1" fill="url(#g4)"/>
         <circle cx="50" cy="50" r="41" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>
-        <circle cx="50" cy="50" r="23" fill="#8f2e05" fill-opacity=".35"/>
-        <text font-family="Archivo,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g4t" startOffset="50%" text-anchor="middle">MONEY-BACK</textPath></text>
-        <text font-family="Archivo,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g4b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">GUARANTEE</textPath></text>
+        <circle cx="50" cy="50" r="23" fill="#0b3596" fill-opacity=".35"/>
+        <text font-family="Manrope,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g4t" startOffset="50%" text-anchor="middle">MONEY-BACK</textPath></text>
+        <text font-family="Manrope,Arial" font-weight="800" font-size="7.2" fill="#fff" letter-spacing=".4"><textPath href="#g4b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">GUARANTEE</textPath></text>
         <text x="27" y="53" font-size="7" fill="#fff" text-anchor="middle">★</text><text x="73" y="53" font-size="7" fill="#fff" text-anchor="middle">★</text>
-        <text x="50" y="58" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="13" fill="#fff">RISK</text><text x="50" y="71" text-anchor="middle" font-family="Archivo,Arial" font-weight="800" font-size="13" fill="#fff">FREE</text>
+        <text x="50" y="58" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-size="13" fill="#fff">RISK</text><text x="50" y="71" text-anchor="middle" font-family="Manrope,Arial" font-weight="800" font-size="13" fill="#fff">FREE</text>
       </svg>
     </div>
   </div>
