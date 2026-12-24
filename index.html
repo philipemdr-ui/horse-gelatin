@@ -191,59 +191,6 @@
     footer .legal a { text-decoration: none; }
     footer .legal a:hover { text-decoration: underline; }
 
-    /* ===== QUIZ (antes do vídeo) ===== */
-    .quiz {
-      max-width: 420px;
-      margin: 0 auto 32px;
-      padding: 0 16px;
-    }
-    .quiz-card {
-      background: #111;
-      border: 1px solid #2c2c2c;
-      border-radius: 14px;
-      padding: 22px 18px 20px;
-      text-align: center;
-    }
-    .quiz-step { font-size: 13px; color: #9a9a9a; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; }
-    .quiz-bar { height: 6px; background: #2a2a2a; border-radius: 6px; margin: 10px 0 20px; overflow: hidden; }
-    .quiz-bar span { display: block; height: 100%; width: 0; background: #ff8a00; border-radius: 6px; transition: width .3s; }
-    .quiz-q {
-      font-family: 'Archivo', Arial, sans-serif;
-      font-weight: 800;
-      font-size: 22px;
-      line-height: 1.35;
-      margin-bottom: 22px;
-    }
-    .quiz-btn {
-      display: block;
-      width: 100%;
-      border: 0;
-      cursor: pointer;
-      font-family: 'Archivo', Arial, sans-serif;
-      font-weight: 800;
-      font-size: 19px;
-      padding: 16px;
-      border-radius: 10px;
-      margin-top: 12px;
-      color: #fff;
-      transition: transform .1s;
-    }
-    .quiz-btn:active { transform: translateY(2px); }
-    .quiz-yes { background: #1fa83a; box-shadow: 0 5px 0 #127a28; }
-    .quiz-no { background: #2c2c2c; box-shadow: 0 5px 0 #1a1a1a; }
-    .quiz-done {
-      display: none;
-      text-align: center;
-      font-size: 18px;
-      line-height: 1.5;
-      color: #fff;
-      max-width: 420px;
-      margin: 0 auto 22px;
-      padding: 0 16px;
-    }
-    .quiz-done b { color: #ff8a00; }
-    .vsl-wrapper.is-hidden { display: none; }
-
     @media (max-width: 480px) {
       .top-bar { font-size: 13px; padding: 12px 12px; }
       .headline { font-size: 24px; margin: 24px auto 14px; }
@@ -267,28 +214,12 @@
     Watch how this simple 14-second natural protocol is helping men over 40 restore youthful confidence and bedroom performance &mdash; without expensive prescriptions.
   </p>
 
-  <!-- ===== QUIZ (5 perguntas antes do vídeo) ===== -->
-  <section class="quiz" id="quiz">
-    <div class="quiz-card">
-      <div class="quiz-step" id="quiz-step">Question 1 of 5</div>
-      <div class="quiz-bar"><span id="quiz-bar"></span></div>
-      <div class="quiz-q" id="quiz-q"></div>
-      <button type="button" class="quiz-btn quiz-yes" data-answer="yes">YES</button>
-      <button type="button" class="quiz-btn quiz-no" data-answer="no">NO</button>
-    </div>
-  </section>
-
-  <p class="quiz-done" id="quiz-done">
-    <b>Here we explain how to change this</b> and get your vitality back &mdash; so you can once again leave your partner happy and fulfilled.<br>
-    Watch the short video below &#128071;
-  </p>
-
-  <!-- VSL (aparece depois do quiz) -->
-  <div class="vsl-wrapper is-hidden" id="vsl">
+  <!-- VSL -->
+  <div class="vsl-wrapper" id="vsl">
     <div class="vsl-box">
 
       <!-- ===== VSL (vTurb - Teste A/B) ===== -->
-      <vturb-smartplayer id="ab-6ae57e0d223b14491599eb6d" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> window.loadVSL=function(){ if(window.__vslLoaded)return; window.__vslLoaded=1; var s=document.createElement("script"); s.src="https://scripts.converteai.net/4975771a-9311-426c-890f-8695051bfc3d/ab-test/6ae57e0d223b14491599eb6d/player.js", s.async=!0,document.head.appendChild(s); }; </script>
+      <vturb-smartplayer id="ab-6ae57e0d223b14491599eb6d" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/4975771a-9311-426c-890f-8695051bfc3d/ab-test/6ae57e0d223b14491599eb6d/player.js", s.async=!0,document.head.appendChild(s); </script>
       <!-- ===== FIM DA VSL ===== -->
 
     </div>
@@ -414,44 +345,6 @@
       <a href="mailto:philipe.mdr@gmail.com">Contact Us</a>
     </p>
   </footer>
-
-  <!-- ===== LÓGICA DO QUIZ ===== -->
-  <script>
-  (function(){
-    var QUESTIONS = [
-      "Are you tired of not lasting even 5 minutes?",
-      "Are you embarrassed to go on dates because of it?",
-      "Do you feel you're not leaving your partner satisfied?",
-      "Do you want our help?",
-      "Do you want to turn things around and impress any woman?"
-    ];
-    var i = 0;
-    var q = document.getElementById('quiz-q'),
-        step = document.getElementById('quiz-step'),
-        bar = document.getElementById('quiz-bar');
-    function show(){
-      q.textContent = QUESTIONS[i];
-      step.textContent = 'Question ' + (i + 1) + ' of ' + QUESTIONS.length;
-      bar.style.width = (i / QUESTIONS.length * 100) + '%';
-    }
-    function finish(){
-      bar.style.width = '100%';
-      document.getElementById('quiz').style.display = 'none';
-      document.getElementById('quiz-done').style.display = 'block';
-      document.getElementById('vsl').classList.remove('is-hidden');
-      if (window.loadVSL) window.loadVSL();
-      document.getElementById('quiz-done').scrollIntoView({behavior:'smooth', block:'start'});
-    }
-    var btns = document.querySelectorAll('#quiz .quiz-btn');
-    for (var k = 0; k < btns.length; k++) {
-      btns[k].addEventListener('click', function(){
-        i++;
-        if (i >= QUESTIONS.length) finish(); else show();
-      });
-    }
-    show();
-  })();
-  </script>
 
 </body>
 </html>
