@@ -191,6 +191,41 @@
     footer .legal a { text-decoration: none; }
     footer .legal a:hover { text-decoration: underline; }
 
+    /* ===== AVISO DE SAÍDA ===== */
+    .exit-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      background: rgba(0,0,0,.85);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .exit-overlay.is-open { display: flex; }
+    .exit-box {
+      width: 100%;
+      max-width: 380px;
+      background: #111;
+      border: 1px solid #2c2c2c;
+      border-radius: 14px;
+      padding: 28px 20px 20px;
+      text-align: center;
+    }
+    .exit-box h2 { font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 25px; margin-bottom: 10px; }
+    .exit-box p { font-size: 16px; line-height: 1.5; color: #d6d6d6; margin-bottom: 20px; }
+    .exit-close {
+      background: none;
+      border: 0;
+      color: #a8a8a8;
+      font: inherit;
+      font-size: 14px;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 18px;
+      padding: 10px;
+    }
+
     @media (max-width: 480px) {
       .top-bar { font-size: 13px; padding: 12px 12px; }
       .headline { font-size: 24px; margin: 24px auto 14px; }
@@ -345,6 +380,54 @@
       <a href="mailto:philipe.mdr@gmail.com">Contact Us</a>
     </p>
   </footer>
+
+  <!-- ===== AVISO DE SAÍDA (botão voltar / mouse saindo da página) ===== -->
+  <div class="exit-overlay" id="exit-overlay" role="dialog" aria-modal="true" aria-labelledby="exit-title">
+    <div class="exit-box">
+      <h2 id="exit-title">Before you go&hellip;</h2>
+      <p>Don't have time to finish the video? You can go straight to the Gelafil Protocol now.</p>
+      <a class="cta-button" id="exit-cta" href="https://checkout.kashpay.com.br/checkout/checkout-1797564731797">GO TO CHECKOUT</a>
+      <button type="button" class="exit-close" id="exit-close">No thanks, keep watching</button>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var box = document.getElementById('exit-overlay'),
+        cta = document.getElementById('exit-cta'),
+        shown = false;
+
+    function open(){ shown = true; box.classList.add('is-open'); }
+    function close(){ box.classList.remove('is-open'); }
+
+    // Leva os UTMs da página para o checkout, sem duplicar
+    cta.addEventListener('click', function(){
+      try {
+        var u = new URL(cta.href);
+        new URLSearchParams(location.search).forEach(function(v, k){
+          if (!u.searchParams.has(k)) u.searchParams.set(k, v);
+        });
+        cta.href = u.toString();
+      } catch(e) {}
+    });
+    document.getElementById('exit-close').addEventListener('click', close);
+    window.addEventListener('pageshow', function(e){ if (e.persisted) close(); });
+
+    // Botão voltar: o 1º toque mostra o aviso, o 2º sai da página
+    if (!history.state || history.state.exit !== 'guard') {
+      history.replaceState({exit: 'base'}, '');
+      history.pushState({exit: 'guard'}, '');
+    }
+    window.addEventListener('popstate', function(e){
+      if (!e.state || e.state.exit !== 'base') return;
+      if (shown) history.back(); else open();
+    });
+
+    // Computador: mouse saindo pelo topo (fechar aba, barra de endereço)
+    document.addEventListener('mouseout', function(e){
+      if (!shown && !e.relatedTarget && e.clientY <= 0) open();
+    });
+  })();
+  </script>
 
 </body>
 </html>
