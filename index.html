@@ -197,46 +197,6 @@
     footer .legal a { color: var(--muted); font-weight: 700; text-decoration: none; }
     footer .legal a:hover { color: var(--gold2); }
 
-    /* ===== AVISO DE SAÍDA ===== */
-    .exit-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 2147483647;
-      background: rgba(3,5,10,.82);
-      -webkit-backdrop-filter: blur(5px);
-      backdrop-filter: blur(5px);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .exit-overlay.is-open { display: flex; }
-    .exit-box {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(180deg, var(--card2), var(--card));
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      box-shadow: 0 34px 80px rgba(0,0,0,.65);
-      padding: 30px 24px 22px;
-      text-align: center;
-    }
-    .exit-box h2 { font-family: 'Cinzel', Georgia, serif; font-weight: 700; font-size: 25px; line-height: 1.25; margin-bottom: 10px; }
-    .exit-box p { font-size: 16px; color: var(--muted); margin-bottom: 20px; }
-    .exit-close {
-      width: 100%;
-      min-height: 52px;
-      margin-top: 12px;
-      background: transparent;
-      border: 1px solid var(--line-soft);
-      border-radius: 14px;
-      color: var(--ink);
-      font: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     @media (max-width: 480px) {
       .top-bar { font-size: 13px; }
       .brand { margin-top: 24px; }
@@ -361,54 +321,6 @@
       <a href="https://paginaoficiallandingpage.vercel.app/?lang=en#contact" target="_blank" rel="noopener">Contact Us</a>
     </p>
   </footer>
-
-  <!-- ===== AVISO DE SAÍDA (botão voltar / mouse saindo da página) ===== -->
-  <div class="exit-overlay" id="exit-overlay" role="dialog" aria-modal="true" aria-labelledby="exit-title">
-    <div class="exit-box">
-      <h2 id="exit-title">Before you go&hellip;</h2>
-      <p>Don't have time to finish the video? You can go straight to the Gelafil Protocol now.</p>
-      <a class="cta-button" id="exit-cta" href="https://checkout.kashpay.com.br/checkout/checkout-1797564731797">GO TO CHECKOUT</a>
-      <button type="button" class="exit-close" id="exit-close">No thanks, keep watching</button>
-    </div>
-  </div>
-  <script>
-  (function(){
-    var box = document.getElementById('exit-overlay'),
-        cta = document.getElementById('exit-cta'),
-        shown = false;
-
-    function open(){ shown = true; box.classList.add('is-open'); }
-    function close(){ box.classList.remove('is-open'); }
-
-    // Leva os UTMs da página para o checkout, sem duplicar
-    cta.addEventListener('click', function(){
-      try {
-        var u = new URL(cta.href);
-        new URLSearchParams(location.search).forEach(function(v, k){
-          if (!u.searchParams.has(k)) u.searchParams.set(k, v);
-        });
-        cta.href = u.toString();
-      } catch(e) {}
-    });
-    document.getElementById('exit-close').addEventListener('click', close);
-    window.addEventListener('pageshow', function(e){ if (e.persisted) close(); });
-
-    // Botão voltar: o 1º toque mostra o aviso, o 2º sai da página
-    if (!history.state || history.state.exit !== 'guard') {
-      history.replaceState({exit: 'base'}, '');
-      history.pushState({exit: 'guard'}, '');
-    }
-    window.addEventListener('popstate', function(e){
-      if (!e.state || e.state.exit !== 'base') return;
-      if (shown) history.back(); else open();
-    });
-
-    // Computador: mouse saindo pelo topo (fechar aba, barra de endereço)
-    document.addEventListener('mouseout', function(e){
-      if (!shown && !e.relatedTarget && e.clientY <= 0) open();
-    });
-  })();
-  </script>
 
 </body>
 </html>
